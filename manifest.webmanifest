@@ -1,0 +1,20 @@
+{
+  "name": "スクワット伴走",
+  "short_name": "スクワット",
+  "description": "目標体重から1日のスクワット回数を計算し、毎日伴走するアプリ",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

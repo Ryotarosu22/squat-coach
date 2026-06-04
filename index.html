@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="スクワット伴走" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<title>スクワット伴走</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#131c2e; --card2:#1b273d; --line:#26324a;
+    --txt:#e8eef7; --sub:#9fb0c9; --teal:#14b8a6; --teal2:#0f766e;
+    --green:#22c55e; --yellow:#eab308; --orange:#f97316; --red:#ef4444;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.6;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
+  header{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+  header .logo{width:34px;height:34px}
+  header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.02em}
+  header .tag{font-size:11px;color:var(--sub);font-weight:500}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card h2{font-size:14px;margin:0 0 14px;color:var(--sub);font-weight:600;letter-spacing:.04em;text-transform:none}
+  label{display:block;font-size:13px;color:var(--sub);margin:0 0 6px}
+  .field{margin-bottom:14px}
+  .row{display:flex;gap:10px}
+  .row .field{flex:1}
+  input{
+    width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+    border-radius:11px;padding:13px 14px;font-size:16px;outline:none;transition:border .15s;
+  }
+  input:focus{border-color:var(--teal)}
+  .suffix{position:relative}
+  .suffix span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:13px;pointer-events:none}
+  button{
+    width:100%;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;
+    border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.03em;
+  }
+  button:active{opacity:.85}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:600}
+  button.sm{padding:11px;font-size:14px}
+  .btnrow{display:flex;gap:10px}
+  .hero{text-align:center;padding:22px 18px}
+  .hero .big{font-size:54px;font-weight:800;line-height:1;background:linear-gradient(135deg,#5eead4,#2dd4bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .unit{font-size:16px;color:var(--sub);margin-top:6px}
+  .hero .label{font-size:13px;color:var(--sub);margin-bottom:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  .stat{background:var(--card2);border-radius:12px;padding:12px 8px;text-align:center}
+  .stat .v{font-size:20px;font-weight:700}
+  .stat .k{font-size:11px;color:var(--sub);margin-top:2px}
+  .bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#5eead4);border-radius:99px;transition:width .4s}
+  .progress-txt{font-size:12px;color:var(--sub);text-align:right}
+  .alert{border-radius:12px;padding:13px 14px;margin-bottom:12px;font-size:13.5px;border:1px solid}
+  .alert b{display:block;margin-bottom:3px;font-size:14px}
+  .a-green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.4);color:#bbf7d0}
+  .a-yellow{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.4);color:#fde68a}
+  .a-orange{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.45);color:#fed7aa}
+  .a-red{background:rgba(239,68,68,.13);border-color:rgba(239,68,68,.5);color:#fecaca}
+  .today-input{display:flex;gap:10px;align-items:flex-end}
+  .today-input .field{flex:1;margin:0}
+  .today-input button{width:auto;padding:13px 18px;white-space:nowrap}
+  .done-badge{font-size:13px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:6px}
+  .hist{display:flex;flex-direction:column;gap:7px;max-height:230px;overflow-y:auto}
+  .hrow{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:10px;padding:9px 13px;font-size:14px}
+  .hrow .d{color:var(--sub)}
+  .hrow .r{font-weight:700}
+  .hrow.miss .r{color:var(--orange)}
+  .hrow.hit .r{color:var(--green)}
+  .note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.5}
+  .hidden{display:none}
+  .center{text-align:center}
+  .muted{color:var(--sub);font-size:13px}
+  .install-hint{font-size:12px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="icon.svg" alt="" />
+    <div>
+      <h1>スクワット伴走</h1>
+      <div class="tag">目標体重まで、毎日いっしょに</div>
+    </div>
+  </header>
+
+  <!-- セットアップ画面 -->
+  <section id="setup">
+    <div class="card">
+      <h2>あなたの情報</h2>
+      <div class="row">
+        <div class="field suffix">
+          <label>身長</label>
+          <input id="height" type="number" inputmode="decimal" placeholder="170" />
+          <span>cm</span>
+        </div>
+        <div class="field suffix">
+          <label>年齢</label>
+          <input id="age" type="number" inputmode="numeric" placeholder="30" />
+          <span>歳</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field suffix">
+          <label>現在の体重</label>
+          <input id="weight" type="number" inputmode="decimal" placeholder="70" />
+          <span>kg</span>
+        </div>
+        <div class="field suffix">
+          <label>目標体重</label>
+          <input id="target" type="number" inputmode="decimal" placeholder="65" />
+          <span>kg</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>達成したい期限</label>
+        <input id="deadline" type="date" />
+      </div>
+      <div id="setupAlert"></div>
+      <button id="startBtn">プランを作成する</button>
+      <div class="note">
+        ※ スクワットの消費カロリーは1回あたりごくわずかです。本アプリは「運動だけで目標に届くか」を正直に計算し、無理がある場合は警告します。医療・栄養の専門アドバイスではありません。持病や膝・関節に不安がある方は、始める前に医師に相談してください。
+      </div>
+    </div>
+  </section>
+
+  <!-- ダッシュボード -->
+  <section id="dash" class="hidden">
+    <div id="warnings"></div>
+
+    <div class="card hero">
+      <div class="label">今日やる回数</div>
+      <div class="big" id="todayTarget">—</div>
+      <div class="unit">回 / 日（標準スクワット）</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="stRemainDays">—</div><div class="k">残り日数</div></div>
+        <div class="stat"><div class="v" id="stRemainKg">—</div><div class="k">残り(kg)</div></div>
+        <div class="stat"><div class="v" id="stRemainReps">—</div><div class="k">残り総回数</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>今日の記録</h2>
+      <div id="todayDoneWrap" class="hidden">
+        <div class="done-badge">✓ 今日は <span id="todayDoneN"></span> 回 記録済み</div>
+        <div class="btnrow" style="margin-top:12px">
+          <button class="ghost sm" id="editTodayBtn">記録を修正</button>
+        </div>
+      </div>
+      <div id="todayInputWrap">
+        <div class="today-input">
+          <div class="field suffix">
+            <label>実際にやった回数</label>
+            <input id="todayReps" type="number" inputmode="numeric" placeholder="0" />
+            <span>回</span>
+          </div>
+          <button id="logBtn">記録</button>
+        </div>
+        <div class="note">足りなかった日があっても大丈夫。残りの日数に自動で振り分け直します。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>進捗</h2>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+      <div class="progress-txt"><span id="progDone">0</span> / <span id="progTotal">0</span> 回（<span id="progPct">0</span>%）</div>
+    </div>
+
+    <div class="card">
+      <h2>履歴</h2>
+      <div class="hist" id="history"><div class="muted center">まだ記録がありません</div></div>
+    </div>
+
+    <div class="card">
+      <h2>プラン設定</h2>
+      <div class="muted" id="planSummary"></div>
+      <div class="btnrow" style="margin-top:14px">
+        <button class="ghost sm" id="resetBtn">プランを作り直す</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="install-hint" id="installHint"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const LS_PLAN = "squat.plan.v1";
+  const LS_LOG  = "squat.log.v1";
+
+  // ---- モデル定数 ----
+  const KCAL_PER_KG_FAT = 7200;   // 脂肪1kgの消費カロリー目安
+  const MET_SQUAT = 5.0;          // 自重スクワットのMETs(中〜高強度)
+  const SEC_PER_REP = 3;          // 1回あたりの所要秒数
+
+  // 標準スクワット1回の消費kcal（体重依存）
+  function kcalPerSquat(weightKg){
+    const kcalPerMin = MET_SQUAT * 3.5 * weightKg / 200;
+    return kcalPerMin * (SEC_PER_REP / 60);
+  }
+
+  // ---- 日付ユーティリティ（ローカル日付ベース） ----
+  function todayKey(){
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  }
+  function parseKey(k){ const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d); }
+  function daysInclusive(fromKey,toKey){
+    const a=parseKey(fromKey), b=parseKey(toKey);
+    return Math.round((b-a)/86400000)+1; // 両端含む
+  }
+
+  // ---- ストレージ ----
+  const load = (k,def)=>{ try{ return JSON.parse(localStorage.getItem(k)) ?? def; }catch{ return def; } };
+  const save = (k,v)=> localStorage.setItem(k,JSON.stringify(v));
+
+  // ---- 計算 ----
+  function computeRequiredPerDay(plan, log){
+    const today = todayKey();
+    const doneTotal = Object.values(log).reduce((s,n)=>s+(+n||0),0);
+    const totalReps = plan.totalReps;
+    const remainReps = Math.max(0, totalReps - doneTotal);
+
+    // 残り日数：今日が期限内なら今日を含む。期限超過なら0扱い。
+    let remainDays = 0;
+    if (today <= plan.deadline) remainDays = daysInclusive(today, plan.deadline);
+
+    const loggedToday = log[today] != null;
+    // 今日の目標：今日まだ未記録なら今日含めて割る、記録済みなら明日以降で割る
+    let perDay;
+    if (remainDays <= 0){
+      perDay = remainReps; // 期限切れ：残り全部
+    } else if (loggedToday){
+      const future = remainDays - 1;
+      perDay = future > 0 ? Math.ceil(remainReps/future) : remainReps;
+    } else {
+      perDay = Math.ceil(remainReps/remainDays);
+    }
+    return { doneTotal, remainReps, remainDays, perDay, totalReps, today, loggedToday };
+  }
+
+  // ---- 警告ロジック（膝・関節負担＆現実性） ----
+  function buildWarnings(plan, calc){
+    const out = [];
+    const age = plan.age;
+    // 年齢で膝の許容しきい値を補正
+    let scale = 1;
+    if (age >= 65) scale = 0.5;
+    else if (age >= 50) scale = 0.7;
+    const T = { caution:Math.round(150*scale), warn:Math.round(300*scale), danger:Math.round(500*scale) };
+
+    const reps = calc.perDay;
+
+    // 期限切れ
+    if (calc.remainDays <= 0 && calc.remainReps > 0){
+      out.push(["red","期限を過ぎています","設定した期限に到達しました。目標未達なら、期限を延ばすか目標体重を見直してプランを作り直しましょう。"]);
+    }
+    // 達成済み
+    if (calc.remainReps <= 0){
+      out.push(["green","目標達成ペースです！","必要回数を達成しました。素晴らしい！維持するなら新しいプランを設定しましょう。"]);
+      return out;
+    }
+
+    // 回数による膝・関節負担の警告
+    if (reps > T.danger){
+      out.push(["red","危険：回数が多すぎます",
+        `1日 ${reps} 回は膝・関節への負担が非常に大きく、ケガのリスクが高い水準です。${age>=50?"（年齢を考慮し基準を引き下げています）":""}運動だけでこの目標を達成するのは現実的ではありません。期限を延ばす／目標を緩める／食事の見直しと組み合わせる、のいずれかを強くおすすめします。`]);
+    } else if (reps > T.warn){
+      out.push(["orange","警告：かなりの高負荷",
+        `1日 ${reps} 回は膝への負担が大きい水準です。必ず複数セットに分け、痛みがあれば中止を。期限の延長や食事改善との併用を検討してください。`]);
+    } else if (reps > T.caution){
+      out.push(["yellow","注意：やや多めです",
+        `1日 ${reps} 回。1セット20〜30回に分け、フォームを崩さないように。膝に違和感が出たら無理をしないでください。`]);
+    } else {
+      out.push(["green","無理のないペースです",
+        `1日 ${reps} 回。正しいフォームで、ウォームアップを忘れずに続けましょう。`]);
+    }
+
+    // 減量ペースの健全性（週あたり）
+    const weeks = Math.max(plan.totalDays/7, 0.1);
+    const lossPerWeek = plan.kgToLose / weeks;
+    if (lossPerWeek > 1){
+      out.push(["orange","減量ペースが速すぎます",
+        `週あたり約 ${lossPerWeek.toFixed(1)} kg の減量計画です。健康的な目安は週0.5〜1kg。期限を延ばすことをおすすめします。`]);
+    }
+
+    // 目標BMIが低すぎる
+    const h = plan.heightCm/100;
+    const targetBmi = plan.targetWeight/(h*h);
+    if (targetBmi < 18.5){
+      out.push(["orange","目標体重が低めです",
+        `目標体重のBMIは約 ${targetBmi.toFixed(1)}（やせ気味の領域）。健康面から目標の再考をおすすめします。`]);
+    }
+    return out;
+  }
+
+  // ---- 描画 ----
+  function render(){
+    const plan = load(LS_PLAN, null);
+    if (!plan){ $("setup").classList.remove("hidden"); $("dash").classList.add("hidden"); renderInstallHint(); return; }
+    $("setup").classList.add("hidden"); $("dash").classList.remove("hidden");
+
+    const log = load(LS_LOG, {});
+    const calc = computeRequiredPerDay(plan, log);
+
+    $("todayTarget").textContent = calc.remainReps<=0 ? "0" : calc.perDay.toLocaleString();
+    $("stRemainDays").textContent = calc.remainDays;
+    $("stRemainKg").textContent = (Math.max(0, plan.kgToLose - calc.doneTotal*plan.kgPerRep)).toFixed(2);
+    $("stRemainReps").textContent = calc.remainReps.toLocaleString();
+
+    // 警告
+    const wEl = $("warnings"); wEl.innerHTML = "";
+    for (const [lvl,title,body] of buildWarnings(plan, calc)){
+      const d = document.createElement("div");
+      d.className = `alert a-${lvl}`;
+      d.innerHTML = `<b>${title}</b>${body}`;
+      wEl.appendChild(d);
+    }
+
+    // 今日の記録
+    const t = calc.today;
+    if (log[t] != null){
+      $("todayDoneWrap").classList.remove("hidden");
+      $("todayInputWrap").classList.add("hidden");
+      $("todayDoneN").textContent = log[t];
+    } else {
+      $("todayDoneWrap").classList.add("hidden");
+      $("todayInputWrap").classList.remove("hidden");
+      $("todayReps").value = "";
+    }
+
+    // 進捗
+    const pct = Math.min(100, Math.round(calc.doneTotal/calc.totalReps*100)) || 0;
+    $("progBar").style.width = pct+"%";
+    $("progDone").textContent = calc.doneTotal.toLocaleString();
+    $("progTotal").textContent = calc.totalReps.toLocaleString();
+    $("progPct").textContent = pct;
+
+    // 履歴
+    const hEl = $("history");
+    const keys = Object.keys(log).sort().reverse();
+    if (!keys.length){ hEl.innerHTML = `<div class="muted center">まだ記録がありません</div>`; }
+    else {
+      hEl.innerHTML = "";
+      for (const k of keys){
+        const reps = log[k];
+        const row = document.createElement("div");
+        const hit = reps >= (plan.dailyBaseline||0);
+        row.className = "hrow " + (hit?"hit":"miss");
+        const [y,m,d] = k.split("-");
+        row.innerHTML = `<span class="d">${m}/${d}</span><span class="r">${reps} 回</span>`;
+        hEl.appendChild(row);
+      }
+    }
+
+    // プラン要約
+    $("planSummary").innerHTML =
+      `現在 ${plan.startWeight}kg → 目標 ${plan.targetWeight}kg（${plan.kgToLose.toFixed(1)}kg減）<br>` +
+      `期限 ${plan.deadline}（全 ${plan.totalDays} 日 / 総 ${plan.totalReps.toLocaleString()} 回）`;
+
+    $("installHint").innerHTML = "";
+  }
+
+  function renderInstallHint(){
+    $("installHint").innerHTML =
+      'ホーム画面に追加するとアプリのように使えます。<br>' +
+      'iPhone: 共有ボタン → 「ホーム画面に追加」 / Android: メニュー → 「ホーム画面に追加」';
+  }
+
+  // ---- プラン作成 ----
+  function createPlan(){
+    const heightCm = parseFloat($("height").value);
+    const age = parseInt($("age").value,10);
+    const startWeight = parseFloat($("weight").value);
+    const targetWeight = parseFloat($("target").value);
+    const deadline = $("deadline").value;
+
+    const errs = [];
+    if (!(heightCm>0)) errs.push("身長");
+    if (!(age>0)) errs.push("年齢");
+    if (!(startWeight>0)) errs.push("現在の体重");
+    if (!(targetWeight>0)) errs.push("目標体重");
+    if (!deadline) errs.push("期限");
+    const aEl = $("setupAlert"); aEl.innerHTML="";
+    if (errs.length){ aEl.innerHTML = `<div class="alert a-red"><b>未入力の項目があります</b>${errs.join("・")} を入力してください。</div>`; return; }
+    if (targetWeight >= startWeight){ aEl.innerHTML = `<div class="alert a-yellow"><b>目標体重を確認してください</b>目標体重は現在の体重より小さくしてください（減量プラン）。</div>`; return; }
+
+    const today = todayKey();
+    if (deadline <= today){ aEl.innerHTML = `<div class="alert a-red"><b>期限を確認してください</b>期限は明日以降の日付にしてください。</div>`; return; }
+
+    const totalDays = daysInclusive(today, deadline);
+    const kgToLose = startWeight - targetWeight;
+    const totalKcal = kgToLose * KCAL_PER_KG_FAT;
+    const perRepKcal = kcalPerSquat(startWeight);
+    const totalReps = Math.ceil(totalKcal / perRepKcal);
+    const dailyBaseline = Math.ceil(totalReps / totalDays);
+
+    const plan = {
+      heightCm, age, startWeight, targetWeight, deadline,
+      startDate: today, totalDays, kgToLose, totalReps,
+      dailyBaseline, kgPerRep: kgToLose/totalReps
+    };
+    save(LS_PLAN, plan);
+    save(LS_LOG, {});
+    render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  // ---- イベント ----
+  $("startBtn").addEventListener("click", createPlan);
+  $("logBtn").addEventListener("click", () => {
+    const v = parseInt($("todayReps").value,10);
+    if (!(v>=0)){ return; }
+    const log = load(LS_LOG, {});
+    log[todayKey()] = v;
+    save(LS_LOG, log);
+    render();
+  });
+  $("editTodayBtn").addEventListener("click", () => {
+    const log = load(LS_LOG, {});
+    $("todayReps").value = log[todayKey()] ?? "";
+    $("todayDoneWrap").classList.add("hidden");
+    $("todayInputWrap").classList.remove("hidden");
+  });
+  $("resetBtn").addEventListener("click", () => {
+    if (confirm("プランと記録をすべて消して、最初からやり直しますか？")){
+      localStorage.removeItem(LS_PLAN);
+      localStorage.removeItem(LS_LOG);
+      $("height").value=$("age").value=$("weight").value=$("target").value=$("deadline").value="";
+      render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  });
+
+  // 期限のデフォルト最小値=明日
+  (function initDeadline(){
+    const d = new Date(); d.setDate(d.getDate()+1);
+    const min = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    $("deadline").min = min;
+  })();
+
+  // Service Worker 登録
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
